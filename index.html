@@ -1,684 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lorenzo Lausi</title>
-    
-    <meta name="description" content="Personal portfolio of Lorenzo Lausi, BSc Graduate in Mathematical Sciences for Artificial Intelligence (SMIA) at Sapienza University of Rome.">
-    <!-- Open Graph / LinkedIn -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://lorenzolausi.github.io/">
-    <meta property="og:title" content="Lorenzo Lausi">
-    <meta property="og:description" content="BSc Graduate in Mathematical Sciences for Artificial Intelligence (SMIA) at Sapienza University of Rome. Interested in Statistical Learning Theory, Generative Models and Complex Systems.">
-    <meta property="og:image" content="https://lorenzolausi.github.io/LL_foto.jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    
-    <!-- Twitter Card (alcuni crawler la usano come fallback) -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Lorenzo Lausi | Math & AI">
-    <meta name="twitter:description" content="BSc Graduate in Mathematical Sciences for Artificial Intelligence (SMIA) at Sapienza University of Rome.">
-    <meta name="twitter:image" content="https://lorenzolausi.github.io/LL_foto.jpeg">
-    <style>
-        /* Impostazioni generali */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            line-height: 1.6; 
-            color: #333; 
-            background-color: #f9f9f9; 
-            display: flex;
-            min-height: 100vh;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lorenzo Lausi</title>
+<meta name="description" content="Personal page of Lorenzo Lausi, MSc student in Physics of Complex Systems. BSc in Mathematical Sciences for Artificial Intelligence (Sapienza).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lorenzolausi.github.io/">
+<meta property="og:title" content="Lorenzo Lausi">
+<meta property="og:description" content="MSc student in Physics of Complex Systems. Interested in Statistical Learning Theory, Generative Models, Complex Systems and Quantum Information.">
+<meta property="og:image" content="https://lorenzolausi.github.io/LL_foto.jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lorenzo Lausi | Math & AI">
+<meta name="twitter:description" content="MSc student in Physics of Complex Systems. BSc in Mathematical Sciences for AI, Sapienza.">
+<meta name="twitter:image" content="https://lorenzolausi.github.io/LL_foto.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1420; --panel:#151d2e; --line:#243046; --text:#dde3ef; --muted:#8c98ae;
+  --link:#9db0ff; --accent:#e8a46a; --serif:'Newsreader',Georgia,serif; --sans:'Hanken Grotesk','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);line-height:1.65;color:var(--text);background:var(--bg);display:flex;min-height:100vh;font-size:17px}
+a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(157,176,255,.4);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--link)}
+a:focus-visible,summary:focus-visible,.nav-menu a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+code{background:var(--panel);padding:1px 6px;border-radius:4px;font-size:.92em}
 
-        /* Barra laterale (Sidebar) */
-        .sidebar {
-            width: 300px;
-            background-color: #ffffff;
-            border-right: 2px solid #e0e0e0;
-            padding: 40px 20px;
-            position: fixed;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            overflow-y: auto;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
-            z-index: 10;
-        }
-        .profile-pic {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #0a9396;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .sidebar h1 { 
-            color: #005f73; 
-            font-size: 1.8em; 
-            margin-bottom: 5px; 
-        }
-        .tagline { 
-            font-style: italic; 
-            color: #666; 
-            font-size: 1em; 
-            margin-bottom: 30px; 
-        }
-        
-        /* Menu di navigazione */
-        .nav-menu {
-            list-style: none;
-            width: 100%;
-            text-align: left;
-        }
-        .nav-menu li {
-            margin-bottom: 15px;
-            border-bottom: 1px solid #eee;
-        }
-        .nav-menu a {
-            color: #333;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1em;
-            display: block;
-            padding: 10px 0;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        .nav-menu a:hover, .nav-menu a.active {
-            color: #0a9396;
-            padding-left: 10px;
-            border-left: 3px solid #0a9396;
-        }
+.sidebar{width:290px;position:fixed;height:100vh;padding:44px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;overflow-y:auto;background:var(--bg);z-index:10}
+.profile-pic{width:150px;height:170px;object-fit:cover;border-radius:6px;margin-bottom:22px;border:1px solid var(--line)}
+.sidebar h1{font-family:var(--serif);font-weight:600;font-size:2em;line-height:1.15;color:#fff;margin-bottom:6px}
+.tagline{color:var(--muted);font-size:.95em;margin-bottom:34px}
+.nav-menu{list-style:none;width:100%}
+.nav-menu a{display:block;padding:9px 0 9px 14px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;cursor:pointer;transition:color .2s,border-color .2s}
+.nav-menu a:hover{color:var(--text)}
+.nav-menu a.active{color:#fff;border-left-color:var(--accent)}
 
-        /* Contenuto principale */
-        .main-content {
-            margin-left: 300px; /* Lascia spazio alla sidebar */
-            padding: 50px 8%;
-            flex: 1;
-            max-width: 1200px;
-        }
-        
-        /* Gestione sezioni a scomparsa */
-        .content-section {
-            display: none; /* Nasconde tutte le sezioni di default */
-            animation: fadeIn 0.5s;
-        }
-        .content-section.active-section {
-            display: block; /* Mostra solo la sezione attiva */
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+.main-content{margin-left:290px;padding:56px 6% 80px;flex:1;max-width:1000px}
+.content-section{display:none}
+.content-section.active-section{display:block}
+h2{font-family:var(--serif);font-weight:600;font-size:2.2em;color:#fff;margin-bottom:28px;line-height:1.2}
+h3{font-family:var(--serif);font-weight:600;font-size:1.45em;color:#fff;margin:40px 0 14px}
+h4{font-size:1em;color:#fff;margin-bottom:6px}
+p+p{margin-top:16px}
+.prose{max-width:68ch}
+.muted{color:var(--muted)}
 
-        h2 {
-            color: #005f73;
-            border-bottom: 2px solid #0a9396;
-            padding-bottom: 10px;
-            margin-bottom: 25px;
-            font-size: 1.8em;
-        }
-        h3 { color: #005f73; margin-bottom: 15px; font-size: 1.3em;}
-        h4 { color: #005f73; margin-bottom: 12px; font-size: 1.05em; }
-        
-        .project-item { 
-            background: white; 
-            padding: 25px; 
-            border-radius: 12px; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border-left: 4px solid #0a9396; 
-            margin-bottom: 25px; 
-        }
+.cv-button{display:inline-block;margin-top:22px;padding:9px 20px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;text-decoration:none;transition:background .2s,color .2s}
+.cv-button:hover{background:var(--accent);color:var(--bg)}
 
-        .institution-tag {
-            display: inline-block;
-            font-size: 0.75em;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            color: #0a9396;
-            background-color: #eaf6f7;
-            padding: 3px 10px;
-            border-radius: 20px;
-            margin-bottom: 10px;
-        }
+.badge{display:inline-block;background:var(--panel);border:1px solid var(--line);color:var(--accent);padding:1px 10px;border-radius:999px;font-size:.82em;margin-right:8px}
 
-        .lead-text {
-            font-size: 1.05em;
-            color: #444;
-        }
+/* news */
+.news-list{list-style:none}
+.news-list>li{padding:18px 22px;border-bottom:1px solid var(--line)}
+.news-list>li:last-child{border-bottom:none}
+.news-list p{margin-top:8px;color:var(--muted)}
+.news-list strong{color:#fff}
 
-        /* Stili tendine "semplici" (usate in Curriculum) */
-        details {
-            background-color: #f1f8f9;
-            padding: 10px 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-            border: 1px solid #cce3e6;
-        }
-        details + details { margin-top: 12px; }
-        summary {
-            font-weight: bold;
-            color: #005f73;
-            cursor: pointer;
-            outline: none;
-            transition: color 0.3s ease;
-            list-style: none;
-        }
-        summary::-webkit-details-marker { display: none; }
-        summary::after {
-            content: " ▾";
-            font-size: 0.85em;
-        }
-        details[open] summary::after {
-            content: " ▴";
-        }
-        summary:hover { color: #0a9396; }
-        details > ul { margin-top: 10px; padding-left: 20px; }
-        details > p { margin-top: 10px; }
-        details > p + p { margin-top: 12px; }
+/* curriculum */
+.inst{padding:6px 0 26px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.inst h3{margin-top:0}
+.inst h4{margin-top:22px;color:var(--accent);font-weight:500}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;color:#fff;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.2em;line-height:1}
+details[open] summary::after{content:"–"}
+details>*:not(summary){margin-top:10px;color:var(--muted)}
+details ul{padding-left:20px}
+.past{list-style:none}
+.past li{padding:10px 0;border-top:1px solid var(--line);color:var(--muted)}
+.past li strong{color:#fff;font-weight:500}
 
-        /* ============================================= */
-        /* Accordion "premium" — usate in Research & Projects */
-        /* ============================================= */
-        details.accordion {
-            background-color: #ffffff;
-            border: 1px solid #e3eef0;
-            border-radius: 14px;
-            padding: 0;
-            margin-top: 16px;
-            box-shadow: 0 2px 10px rgba(0,80,90,0.05);
-            overflow: hidden;
-            transition: box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-        details.accordion:hover {
-            box-shadow: 0 6px 18px rgba(0,80,90,0.09);
-            border-color: #cfe6e8;
-        }
-        details.accordion summary {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 20px 24px;
-            font-size: 1.15em;
-            font-weight: 700;
-            color: #005f73;
-            background: linear-gradient(135deg, #f7fcfd 0%, #ffffff 100%);
-            border-left: 4px solid #0a9396;
-        }
-        details.accordion summary::after { content: none; }
-        details.accordion[open] summary {
-            border-bottom: 1px solid #eef4f5;
-        }
-        details.accordion .accordion-icon {
-            font-size: 1.4em;
-            flex-shrink: 0;
-        }
-        details.accordion .accordion-title {
-            flex-grow: 1;
-        }
-        details.accordion .accordion-subtitle {
-            display: block;
-            font-size: 0.75em;
-            font-weight: 400;
-            color: #789;
-            margin-top: 3px;
-            letter-spacing: 0.2px;
-        }
-        details.accordion .chevron {
-            flex-shrink: 0;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background-color: #eaf6f7;
-            color: #0a9396;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8em;
-            transition: transform 0.3s ease, background-color 0.3s ease;
-        }
-        details.accordion[open] .chevron {
-            transform: rotate(180deg);
-            background-color: #0a9396;
-            color: #ffffff;
-        }
-        details.accordion .accordion-body {
-            padding: 24px;
-            animation: fadeIn 0.35s ease;
-        }
-        details.accordion .accordion-body > p + p {
-            margin-top: 14px;
-        }
+/* scrolling list of works */
+.scroll-box{max-height:430px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel);scrollbar-color:var(--line) transparent}
+.work{padding:18px 22px;border-bottom:1px solid var(--line)}
+.work:last-child{border-bottom:none}
+.work p{color:var(--muted);font-size:.95em;margin:4px 0 8px}
+.links{list-style:none;display:flex;flex-wrap:wrap;gap:18px;font-size:.95em}
+.hint{font-size:.85em;color:var(--muted);margin-top:8px}
 
-        /* Griglia Core Areas */
-        .core-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-        }
-        .core-card {
-            background-color: #f7fbfb;
-            border: 1px solid #e0eef0;
-            border-radius: 10px;
-            padding: 14px 16px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .core-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-        }
-        .core-card .core-icon { font-size: 1.2em; margin-right: 6px; }
-        .core-card strong { color: #005f73; display: block; margin-bottom: 4px; }
-        .core-card span.core-body { color: #555; font-size: 0.92em; }
+/* notes & tutoring */
+.facts{display:grid;grid-template-columns:150px 1fr;gap:8px 20px;margin:18px 0;max-width:70ch;font-size:.97em}
+.facts dt{color:var(--muted)}
+.facts dd{color:var(--text)}
+.box{border:1px solid var(--line);border-radius:8px;padding:22px 24px;background:var(--panel);max-width:74ch}
 
-        /* Pull quote */
-        .pull-quote {
-            border-left: 4px solid #0a9396;
-            background-color: #eaf6f7;
-            padding: 16px 20px;
-            margin: 20px 0;
-            font-size: 1.1em;
-            font-style: italic;
-            color: #005f73;
-            border-radius: 0 8px 8px 0;
-        }
-
-        /* Badge stile (Tesi, Date, ecc.) */
-        .badge {
-            background-color: #005f73;
-            color: white;
-            padding: 3px 8px;
-            border-radius: 5px;
-            font-size: 0.85em;
-            font-weight: bold;
-            margin-right: 8px;
-            vertical-align: middle;
-            display: inline-block;
-        }
-        .badge.news-date { background-color: #0a9396; }
-
-        /* Bottoni e link */
-        .cv-button {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 20px;
-            background-color: #005f73;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.3s;
-        }
-        .cv-button:hover { background-color: #0a9396; }
-        
-        ul.project-links { list-style-type: none; }
-        ul.project-links > li { margin-bottom: 25px; }
-        .sub-links {
-            list-style-type: none;
-            display: flex;
-            gap: 15px;
-            margin-top: 8px;
-        }
-        a { color: #0a9396; text-decoration: none; font-weight: bold; }
-        a:hover { text-decoration: underline; }
-
-        /* Griglia Academic Projects */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-        .project-card {
-            background-color: #ffffff;
-            border: 1px solid #e0eef0;
-            border-radius: 10px;
-            padding: 16px 18px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .project-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(0,0,0,0.07);
-        }
-        .project-card h4 { margin-bottom: 6px; }
-        .project-card p {
-            font-size: 0.92em;
-            color: #555;
-            flex-grow: 1;
-            margin-bottom: 10px;
-        }
-        .project-card .sub-links { margin-top: auto; }
-
-        /* News list */
-        .news-list { list-style: none; }
-        .news-list > li {
-            padding-bottom: 20px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #eee;
-        }
-        .news-list > li:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        /* Responsive */
-        @media (max-width: 850px) {
-            body { flex-direction: column; }
-            .sidebar {
-                width: 100%;
-                position: relative;
-                height: auto;
-                padding: 30px 20px;
-                border-right: none;
-                border-bottom: 2px solid #e0e0e0;
-            }
-            .nav-menu { text-align: center; }
-            .nav-menu li { border-bottom: none; display: inline-block; margin: 0 5px; }
-            .nav-menu a { padding: 5px 10px; border-left: none; }
-            .nav-menu a:hover, .nav-menu a.active { border-left: none; border-bottom: 3px solid #0a9396; padding-left: 10px; }
-            .main-content {
-                margin-left: 0;
-                padding: 30px 5%;
-            }
-            .core-grid, .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            details.accordion summary {
-                padding: 16px 18px;
-                font-size: 1.05em;
-            }
-            .accordion-body { padding: 18px; }
-        }
-    </style>
+@media (max-width:850px){
+  body{flex-direction:column}
+  .sidebar{position:relative;width:100%;height:auto;padding:28px 6% 12px;border-right:none;border-bottom:1px solid var(--line);align-items:flex-start}
+  .tagline{margin-bottom:16px}
+  .nav-menu{display:flex;flex-wrap:wrap;gap:4px 18px}
+  .nav-menu a{border-left:none;border-bottom:2px solid transparent;padding:6px 0}
+  .nav-menu a.active{border-bottom-color:var(--accent)}
+  .main-content{margin-left:0;padding:36px 6% 60px}
+  .facts{grid-template-columns:1fr;gap:0}
+  .facts dd{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-    <!-- BARRA LATERALE -->
-    <aside class="sidebar">
-        <img src="LL_foto.jpeg" alt="Lorenzo Lausi" class="profile-pic">
-        <h1>Lorenzo Lausi</h1>
-        
-        <ul class="nav-menu">
-            <li><a onclick="showSection('about', this)" class="active">About Me & News</a></li>
-            <li><a onclick="showSection('positions', this)">Curriculum</a></li>
-            <li><a onclick="showSection('research', this)">Interest & Projects</a></li>
-        </ul>
-    </aside>
+<aside class="sidebar">
+  <img src="LL_foto.jpeg" alt="Lorenzo Lausi" class="profile-pic">
+  <h1>Lorenzo Lausi</h1>
+  <p class="tagline">Physics of learning, complex systems and quantum information</p>
+  <ul class="nav-menu">
+    <li><a onclick="showSection('about', this)" class="active" tabindex="0">About Me &amp; News</a></li>
+    <li><a onclick="showSection('positions', this)" tabindex="0">Curriculum</a></li>
+    <li><a onclick="showSection('research', this)" tabindex="0">Selected Works</a></li>
+    <li><a onclick="showSection('notes', this)" tabindex="0">Notes &amp; Tutoring</a></li>
+  </ul>
+</aside>
 
-    <!-- CONTENUTO PRINCIPALE -->
-    <main class="main-content">
-        
-        <!-- SEZIONE: ABOUT ME & NEWS -->
-        <section id="about" class="content-section active-section">
-            <h2>About Me & News</h2>
-            <div class="project-item" style="border-left: none; padding: 15px 0; background: transparent; box-shadow: none;">
-                <p>Hi everyone, I'm Lorenzo Lausi.</p>
-                <p style="margin-top: 15px;">I am a BSc Graduate in <strong>Mathematical Sciences for Artificial Intelligence (SMIA)</strong> at Sapienza University of Rome (<strong>110/110 <em>cum laude</em></strong>).</p>
-                
-                <div class="project-item" style="margin-top: 20px; margin-bottom: 0;">
-                    <p>I am passionate about <strong>Statistical Mechanics</strong>, <strong>Complex Systems</strong> and the <strong>Optimization Theory of Data Science</strong>, with a particular interest in their applications to <strong>financial systems</strong> and <strong>biological systems</strong>, including <strong>protein folding</strong>.</p>
-                    <p style="margin-top: 12px;">My idea is to work toward a <strong>general theory of learning</strong>: a mathematical framework that explains how artificial and biological systems extract structure from information and build internal representations of the underlying phenomena. I approach it by combining <strong>Statistical Learning Theory, Information Theory, Statistical Mechanics and Deep Generative Models</strong>, with the goal of understanding learning as a dynamical and emergent phenomenon.</p>
-                </div>
+<main class="main-content">
 
-                <p style="margin-top: 15px;">Beyond my academic career, I am a huge sports enthusiast. I love playing tennis, skiing, padel, surfing, and sailing. I am also a passionate football fan—especially of AS Roma—and I love going to the stadium. In my free time, I enjoy cooking and reading, with a particular fondness for philosophy and classical literature.</p>
+<!-- ABOUT -->
+<section id="about" class="content-section active-section">
+  <h2>About Me &amp; News</h2>
+  <div class="prose">
+    <p>Hi everyone, I'm Lorenzo Lausi. I am an MSc student in <strong>Physics of Complex Systems</strong> (international track across Trieste, Turin and Paris), and a holder of the Early Research Honors School scholarship at Politecnico di Torino, where I work on entanglement-powered quantum information machines and their use for AI, supervised by Prof. Girolami.</p>
+    <p>Before that, I graduated in <strong>Mathematical Sciences for Artificial Intelligence (SMIA)</strong> at Sapienza University of Rome (<strong>110/110 <em>cum laude</em></strong>), with a thesis on the generative learning of diffusion models supervised by Prof. Francesco Zamponi.</p>
+    <p>I am passionate about <strong>Statistical Mechanics</strong>, <strong>Complex Systems</strong>, the <strong>Optimization Theory of Data Science</strong> and <strong>Quantum Information Theory</strong>, with a particular interest in their applications to <strong>financial systems</strong> and <strong>biological systems</strong>, including <strong>protein folding</strong>.</p>
+    <p>My idea is to work toward a <strong>general theory of learning</strong>: a mathematical framework that explains how artificial and biological systems extract structure from information and build internal representations of the phenomena behind it. I approach it by combining <strong>Statistical Learning Theory, Information Theory, Statistical Mechanics, Quantum Information and Deep Generative Models</strong>, with the goal of understanding learning as a dynamical and emergent phenomenon.</p>
+    <p>Beyond academia, I am a big sports enthusiast: tennis, skiing, padel, surfing and sailing. I am also a passionate football fan, especially of AS Roma, and I love going to the stadium. In my free time I cook and read, with a fondness for philosophy and classical literature.</p>
+    <p>For more on my background and technical skills, you can check an older version of my CV:</p>
+    <a href="Lorenzo_Lausi_CV.pdf" target="_blank" class="cv-button">View my short CV</a>
+  </div>
 
-                <p style="margin-top: 15px;">If you would like to dive deeper into my background and technical skills, you may check this old version of my CV:</p>
-                <a href="Lorenzo_Lausi_CV.pdf" target="_blank" class="cv-button">View my short CV</a>
-            </div>
+  <h3>Latest News</h3>
+  <div class="scroll-box" tabindex="0" aria-label="Latest news">
+  <ul class="news-list">
+    <li>
+      <span class="badge">9 Nov 2026</span><strong>Towards a theory of generative AI</strong>
+      <p>Afternoon of talks organized by ENS and CFM to celebrate 10 years of CFM's financial support to ENS.
+      <a href="https://www.ens.psl.eu/agenda/towards-theory-generative-ai/2026-11-09t130000" target="_blank" rel="noopener noreferrer">Event page</a> ·
+      <a href="https://cloud10.eudonet.com/app/frm?tok=1D73BAD5&cs=tcq6T0WAElFUY-L1Otj8S1VQp3ty_9BVJventitiWKM%3d&p=844ny_LauGH18hSyul6VdjzBsKlWuZ210gfuesG7CW4BYk2D6fE-Uw%3d%3d" target="_blank" rel="noopener noreferrer">Registration</a></p>
+    </li>
+    <li>
+      <span class="badge">27-29 Nov 2026</span><strong>HackaTUM</strong>
+      <p>Computer Science and Machine Learning competition. <a href="https://hack.tum.de/" target="_blank" rel="noopener noreferrer">hack.tum.de</a></p>
+    </li>
+    <li>
+      <span class="badge">22-24 Sep 2026</span><strong>Course: Random Matrix Theory</strong>
+      <p>Course by Prof. Paul Bourgade, part of the PhD programme in Probability and Stochastic Analysis. Where: Aula 137, SISSA.
+      <a href="https://sites.google.com/view/probsissa" target="_blank" rel="noopener noreferrer">Material</a> ·
+      <a href="https://math.sissa.it/course/phd-course/random-matrix-universality" target="_blank" rel="noopener noreferrer">Course details</a></p>
+    </li>
+    <li>
+      <span class="badge">11 Sep 2026</span><strong>Seminar: AI-Driven Design of Enzymes and Antibodies</strong>
+      <p>Dr. Danny J. Diaz (University of Texas at Austin &amp; IFML) presented his work on generative AI for the design of enzymes and antibodies.<br>
+      Friday 11 September 2026, 14:45, Aula III, Edificio CU002 (Scienze Statistiche), Città Universitaria.
+      <a href="https://forms.gle/FSZYHc3p5cvM72jL6" target="_blank" rel="noopener noreferrer">Registration form</a></p>
+    </li>
+    <li>
+      <span class="badge">BSc Thesis</span><strong>Analysis of the Generative Learning of Diffusion Models through Statistical Mechanics and Complex Systems Theory</strong>
+      <p>I study the generative mechanisms of Diffusion Models, characterizing the regimes in which effective learning occurs with tools from statistical mechanics and phase transition theory.
+      <a href="Tesi_Lorenzo_Lausi_inglese_finale.pdf" target="_blank">Read the thesis</a></p>
+    </li>
+  </ul>
+  </div>
+</section>
 
-            <h3 style="margin-top: 10px;">Latest News</h3>
-            <div class="project-item">
-                <ul class="news-list">
-                    <li>
-                        <span class="badge news-date">9 Nov 2026</span>
-                        <strong>Towards a theory of generative AI</strong>
-                        <p style="margin-top: 10px;">
-                        Talk afternoon organizeed by ENS and CFM to celebrate the 10th anniversary of financial support of CFM to ENS
-                        <a href="https://www.ens.psl.eu/agenda/towards-theory-generative-ai/2026-11-09t130000" target="_blank" rel="noopener noreferrer">here</a>.
-                        and iscription <a href="https://cloud10.eudonet.com/app/frm?tok=1D73BAD5&cs=tcq6T0WAElFUY-L1Otj8S1VQp3ty_9BVJventitiWKM%3d&p=844ny_LauGH18hSyul6VdjzBsKlWuZ210gfuesG7CW4BYk2D6fE-Uw%3d%3d" target="_blank" rel="noopener noreferrer">here</a>.
-                    </li>
-                    <li>
-                        <span class="badge news-date">27-29 Nov 2026</span>
-                        <strong>HackaTUM</strong>
-                        <p style="margin-top: 10px;">
-                        Computer Science and Machine Learning competition 
-                        <a href="https://hack.tum.de/" target="_blank" rel="noopener noreferrer">here</a>.
-                    </li>
-                    <li>
-                        <span class="badge news-date">22-23-24 Sep 2026</span>
-                        <strong>Course: Random Matrix Theory</strong>
-                        <p style="margin-top: 10px;">
-                        Course by Professor Paul Bourgade, as part of the PhD programme
-                        in Probability and Stochastic Analysis.
-                        All the material is available
-                        <a href="https://sites.google.com/view/probsissa" target="_blank" rel="noopener noreferrer">here</a>.
-                        <a href="https://math.sissa.it/course/phd-course/random-matrix-universality"
-                           target="_blank" rel="noopener noreferrer">Course details and materials</a>.
-                        </p>
-                        <strong>Where:</strong> Aula 137, SISSA
-                    </li>
-                    <li>
-                        <span class="badge news-date">11 Sep 2026</span>
-                        <strong>Seminar: AI-Driven Design of Enzymes and Antibodies</strong>
-                        <p style="margin-top: 10px;">Dr. Danny J. Diaz (University of Texas at Austin & IFML) presented his work on Generative AI for protein design, covering the design of enzymes and antibodies through generative models.</p>
-                        <p style="margin-top: 10px;"><strong>When:</strong> Friday 11 September 2026, 14:45<br>
-                        <strong>Where:</strong> Third Floor, Aula III, Edificio CU002 (Edificio di Scienze Statistiche), Città Universitaria</p>
-                        <p style="margin-top: 10px;">🔗 <a href="https://forms.gle/FSZYHc3p5cvM72jL6" target="_blank">Registration form</a></p>
-                    </li>
-                    <li>
-                        <span class="badge">BSc Thesis</span>
-                        <strong>Analysis of the Generative Learning of Diffusion Models through Statistical Mechanics and Complex Systems Theory</strong>
-                        <p style="margin-top: 10px;">My bachelor's thesis, in which I study the generative mechanisms of Diffusion Models, characterizing the regimes in which effective learning occurs through tools from statistical mechanics and phase transition theory.</p>
-                        <p style="margin-top: 10px;">📄 <a href="Tesi_Lorenzo_Lausi_inglese_finale.pdf" target="_blank">Read the Thesis</a></p>
-                    </li>
-                </ul>
-            </div>
-        </section>
+<!-- CURRICULUM -->
+<section id="positions" class="content-section">
+  <h2>Curriculum</h2>
 
-        <!-- SEZIONE: CURRICULUM (raggruppato per istituzione) -->
-        <section id="positions" class="content-section">
-            <h2>Curriculum</h2>
-            
-            <!-- POLITECNICO DI TORINO -->
-            <div class="project-item" style="border-left-color: #666;">
-                <span class="institution-tag" style="color: #666; background-color: #eee;">Politecnico di Torino</span>
-                <h4 style="margin-top: 5px;">Current Positions</h4>
-                <details>
-                    <summary>[2026–Present]: Early Research Honors School Scholarship</summary>
-                    <p>
-                        Awarded the Early Research Honors School scholarship
-                        at Politecnico di Torino for the research project
-                        "Entanglement-powered Quantum Information Machines,
-                        and Their Use for Artificial Intelligence," supervised
-                        by Prof. Girolami.
-                    </p>
-                </details>
-                <h4 style="margin-top: 5px; color: #555;">Education</h4>
-                <details>
-                    <summary>[2026 - Present]: MSc in Physics of Complex Systems — International Track</summary>
-                    <p>International Master's programme in Physics of Complex Systems (LM-44), combining advanced training in statistical physics, stochastic processes, quantum physics, and computational methods.</p>
-                    <p style="margin-top: 8px;">International double-degree programme across Trieste, Turin, and Paris.</p>
-                </details>
-            </div>
+  <div class="inst">
+    <h3>Politecnico di Torino</h3>
+    <h4>Current positions</h4>
+    <details>
+      <summary>[2026–Present] Early Research Honors School Scholarship</summary>
+      <p>Awarded the Early Research Honors School scholarship for the research project "Entanglement-powered Quantum Information Machines, and Their Use for Artificial Intelligence", supervised by Prof. Girolami.</p>
+    </details>
+    <h4>Education</h4>
+    <details>
+      <summary>[2026–Present] MSc in Physics of Complex Systems, International Track</summary>
+      <p>International Master's programme (LM-44) combining advanced training in statistical physics, stochastic processes, quantum physics and computational methods.</p>
+      <p>International double-degree programme across Trieste, Turin and Paris.</p>
+    </details>
+  </div>
 
-            <!-- SAPIENZA -->
-            <div class="project-item">
-                <span class="institution-tag">Sapienza University of Rome</span>
-                
-                <h4 style="margin-top: 5px;">Current Positions</h4>
-                <details>
-                    <summary>[2026 - Present]: Member of the AI Committee at the Dipartimento di Matematica Guido Castelnuovo</summary>
-                    <p>Contributed to discussions on AI-related academic and departmental activities at the Department of Mathematics, Sapienza University.</p>
-                    <p style="margin-top: 8px;">✉️ <a href="mailto:commissione-ia@mat.uniroma1.it">commissione-ia@mat.uniroma1.it</a></p>
-                </details>
-                <details>
-                    <summary>[2026 - Present]: Academic Tutor - Machine Learning for Signal Processing</summary>
-                    <ul>
-                        <li><strong>Course details:</strong> <a href="https://danilocomminiello.site.uniroma1.it/teaching/mlsp" target="_blank">MLSP Official Page</a></li>
-                        <li>In collaboration with Michele Capponi: (<a href="mailto:capponi.1997425@studenti.uniroma1.it">capponi.1997425@studenti.uniroma1.it</a>).</li>
-                        <li><strong>Our contribution:</strong> <a href="https://github.com/kpnss/MLSP_notebook_review" target="_blank">GitHub Repository</a></li>
-                        <li><strong>Classroom code:</strong> Access code: <code>gajsihsp</code></li>
-                    </ul>
-                </details>
+  <div class="inst">
+    <h3>Sapienza University of Rome</h3>
+    <h4>Education</h4>
+    <details>
+      <summary>[Oct 2023 – Jul 2026] BSc in Mathematical Sciences for Artificial Intelligence</summary>
+      <ul>
+        <li>Graduated 110/110 <em>cum laude</em>. GPA: 29.5/30.</li>
+        <li>Thesis: <em>Analysis of the Generative Learning of Diffusion Models through Statistical Mechanics and Complex Systems Theory</em>, prof. Francesco Zamponi.</li>
+        <li>Enrolled with a full tuition waiver (Sapienza University of Rome).</li>
+      </ul>
+    </details>
+    <h4>Past experience</h4>
+    <ul class="past">
+      <li><strong>[2026]</strong> Member of the AI Committee, Dipartimento di Matematica Guido Castelnuovo (until December 2026).</li>
+      <li><strong>[Feb–May 2026]</strong> Academic Tutor, Machine Learning for Signal Processing. Material in <a onclick="showSection('notes', document.querySelectorAll('.nav-menu a')[3])" href="#notes">Notes &amp; Tutoring</a>.</li>
+      <li><strong>[2024–2025]</strong> Laboratory Assistant at the Mathematical Computing Center, Sapienza University.</li>
+    </ul>
+  </div>
+</section>
 
-                <h4 style="margin-top: 25px;">Education</h4>
-                <details>
-                    <summary>[Oct 2023 - Jul 2026]: Bachelor's Degree in Mathematical Sciences for Artificial Intelligence</summary>
-                    <ul>
-                        <li>Graduated 110/110 <em>cum laude</em>.</li>
-                        <li>Bachelor's thesis: <em>Analysis of the Generative Learning of Diffusion Models through Statistical Mechanics and Complex Systems Theory, prof. Francesco Zamponi</em>.</li>
-                        <li>GPA: 29.5/30.</li>
-                        <li>Enrolled with a full tuition waiver — <strong> (Sapienza University of Rome).</li>
-                    </ul>
-                </details>
+<!-- SELECTED WORKS -->
+<section id="research" class="content-section">
+  <h2>Selected Works</h2>
+  <p class="prose muted" style="margin-bottom:18px">Recent implementations and research reports. Scroll inside the box to see them all.</p>
+  <div class="scroll-box" tabindex="0" aria-label="List of selected works">
+    <div class="work">
+      <span class="badge">BSc Thesis</span><h4 style="display:inline">Generative Learning of Diffusion Models</h4>
+      <p>Generative mechanisms of Diffusion Models through statistical mechanics and complex systems theory, characterizing the regimes of effective learning via phase transition theory. Prof. Francesco Zamponi.</p>
+      <ul class="links">
+        <li><a href="Tesi_Lorenzo_Lausi_inglese_finale.pdf" target="_blank">Thesis</a></li>
+        <li><a href="Tesi_Lorenzo_Lausi_presentazione.pptx" target="_blank">Presentation</a></li>
+        <li><a href="https://colab.research.google.com/drive/1JSG1GwFdAOnDdOd8TowxLLAUsIECTOu6?usp=sharing" target="_blank">Notebook</a></li>
+      </ul>
+    </div>
+    <div class="work">
+      <h4>Earthquake ML: Physics-Driven P for S-Wave Forecasting</h4>
+      <p>Implementation and research report on Machine Learning models for seismic wave forecasting.</p>
+      <ul class="links">
+        <li><a href="Lorenzo_Lausi_EQML.pdf" target="_blank">Report</a></li>
+        <li><a href="https://colab.research.google.com/drive/1D7RwJjpFA-PRsKq1qWkDQF-ZaG2sthuw?usp=sharing" target="_blank">Notebook</a></li>
+      </ul>
+    </div>
+    <div class="work">
+      <h4>Network Dynamics through Mean Field Equations</h4>
+      <p>Academic project on mathematical methods and their computational applications.</p>
+      <ul class="links">
+        <li><a href="https://github.com/LorenzoLausi/LorenzoLausi.github.io/blob/main/progetto_metodi.ipynb" target="_blank">Project</a></li>
+      </ul>
+    </div>
+    <div class="work">
+      <h4>MLP Unchained</h4>
+      <p>Theoretical and empirical research on the predictive power of MLPs in Transformer architectures using the Kronecker operator.</p>
+      <ul class="links">
+        <li><a href="MLP_Unchained.pdf" target="_blank">Paper</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-                <h4 style="margin-top: 25px;">Past Experience</h4>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li><strong>[2024 - 2025]:</strong> Laboratory Assistant at the Mathematical Computing Center, Sapienza University.</li>
-                </ul>
-            </div>
-        </section>
-        
-        <!-- SEZIONE: RESEARCH & ACADEMIC PROJECTS -->
-        <section id="research" class="content-section">
-            <h2>Interests & Academic Projects</h2>
+<!-- NOTES & TUTORING -->
+<section id="notes" class="content-section">
+  <h2>Notes &amp; Tutoring</h2>
 
-            <div class="project-item">
-                <h3>Interests & Technical Focus</h3>
-                <p class="lead-text">During my studies, I have become increasingly interested in understanding <strong>how learning emerges in complex artificial systems</strong>, particularly in Deep Generative Models. My recent work has focused on Diffusion Models, studying their learning dynamics through the combined perspectives of <strong>Statistical Learning Theory, Optimization, and Statistical Mechanics</strong>.</p>
+  <h3 style="margin-top:0">Lecture notes</h3>
+  <div class="box">
+    <h4>Physics of Complex Systems, International Master</h4>
+    <p class="muted" style="margin:4px 0 10px">Lecture notes typeset in LaTeX for the courses of the MSc in Physics of Complex Systems (international track, Trieste, Turin and Paris).</p>
+    <ul class="links">
+      <li><a href="PCS_Lecture_Notes.pdf" target="_blank">Lecture notes (PDF)</a></li>
+    </ul>
+  </div>
 
-                <div class="pull-quote">
-                    "How does learning emerge in complex artificial systems — and what does that reveal about generalization and generation?"
-                </div>
+  <h3>Tutoring: Machine Learning for Signal Processing</h3>
+  <p class="prose">Class corrections of the Colab notebooks of the course, written for the students of <a href="https://danilocomminiello.site.uniroma1.it/teaching/mlsp" target="_blank">Machine Learning for Signal Processing</a> (Prof. Danilo Comminiello, Sapienza University of Rome), spring 2026.</p>
 
-                <p>My current research investigates how learning depends on different aspects of model and training dynamics, such as architecture, parameter count, learning rate, and training duration, and how these factors shape the resulting generalization and generative capabilities.</p>
+  <dl class="facts">
+    <dt>Credits</dt><dd>6 CFU</dd>
+    <dt>Scientific sector</dt><dd>ING-IND/31</dd>
+    <dt>Language</dt><dd>English</dd>
+    <dt>Offered programs</dt><dd>Laurea Magistrale in Ingegneria Elettronica (LMIE) and Master Degree in Electronics Engineering (MDEE). Also commuted for the Laurea Magistrale in Ingegneria delle Comunicazioni (MCOR), and open to students from other degree programs of Sapienza upon approval of the study plan.</dd>
+    <dt>Calendar</dt><dd>26 February – 29 May 2026</dd>
+    <dt>Class timing</dt><dd>Thursday 8:30–10:00, Aula 30, Via Eudossiana 18<br>Friday 8:30–10:45, Aula 16, Via Eudossiana 18</dd>
+    <dt>Office hours</dt><dd>By appointment</dd>
+    <dt>Classroom</dt><dd>Slides, videolectures, Python notebooks, homework and extra material. Access code: <code>gajsihsp</code></dd>
+    <dt>Tutors</dt><dd>Michele Capponi (<a href="mailto:capponi.1997425@studenti.uniroma1.it">capponi.1997425@studenti.uniroma1.it</a>)<br>Lorenzo Lausi (<a href="mailto:lausi.2132973@studenti.uniroma1.it">lausi.2132973@studenti.uniroma1.it</a>)</dd>
+  </dl>
 
-                <details class="accordion">
-                    <summary>
-                        <span class="accordion-title">Core Areas<span class="accordion-subtitle">Interest of my studies</span></span>
-                        <span class="chevron">▾</span>
-                    </summary>
-                    <div class="accordion-body">
-                        <div class="core-grid">
-                            <div class="core-card">
-                                <strong>Statistical Mechanics & Complex Systems</strong>
-                                <span class="core-body">Learning and collective behavior as emergent phenomena, through phase transitions and statistical physics.</span>
-                            </div>
-                            <div class="core-card">
-                                <strong>Optimization Theory of Data Science</strong>
-                                <span class="core-body">How optimization dynamics shape generalization and the behavior of complex models.</span>
-                            </div>
-                            <div class="core-card">
-                                <strong>Financial Systems</strong>
-                                <span class="core-body">Complex-systems and statistical approaches to modeling financial markets.</span>
-                            </div>
-                            <div class="core-card">
-                                <strong>Biological Systems & Protein Folding</strong>
-                                <span class="core-body">Physics-inspired and generative methods for biological structure and protein folding.</span>
-                            </div>
-                            <div class="core-card">
-                                <strong>Statistical Learning & Information Theory</strong>
-                                <span class="core-body">Extracting relevant structure from information, and how it enables generalization.</span>
-                            </div>
-                            <div class="core-card">
-                                <strong>Deep Generative Models</strong>
-                                <span class="core-body">How learned representations allow models to generate new, consistent configurations.</span>
-                            </div>
-                        </div>
-                    </div>
-                </details>
+  <div class="box">
+    <h4>Our material</h4>
+    <p class="muted" style="margin:4px 0 10px">Corrected and commented notebooks, prepared with Michele Capponi.</p>
+    <ul class="links">
+      <li><a href="https://github.com/kpnss/MLSP_notebook_review" target="_blank">GitHub repository</a></li>
+      <li><a href="https://danilocomminiello.site.uniroma1.it/teaching/mlsp" target="_blank">Official course page</a></li>
+    </ul>
+  </div>
+</section>
 
-            </div>
+</main>
 
-            <div class="project-item">
-                <h3>Academic Projects</h3>
-                <p style="margin-bottom: 5px;">A selection of my recent implementations and research reports:</p>
-
-                <details class="accordion">
-                    <summary>
-                        <span class="accordion-icon">💻</span>
-                        <span class="accordion-title">Academic Projects<span class="accordion-subtitle">Browse my recent work</span></span>
-                        <span class="chevron">▾</span>
-                    </summary>
-                    <div class="accordion-body">
-                        <div class="projects-grid">
-                            <div class="project-card">
-                                <span class="badge" style="margin-bottom: 8px; align-self: flex-start;">BSc Thesis</span>
-                                <h4>Generative Learning of Diffusion Models</h4>
-                                <p>Analysis of the generative mechanisms of Diffusion Models through statistical mechanics and complex systems theory, characterizing the regimes of effective learning via phase transition theory, prof. Francesco Zamponi</p>
-                                <ul class="sub-links">
-                                    <li>📄 <a href="Tesi_Lorenzo_Lausi_inglese_finale.pdf" target="_blank">Thesis</a></li>
-                                    <li>📊 <a href="Tesi_Lorenzo_Lausi_presentazione.pptx" target="_blank">Presentation</a></li>
-                                    <li>📓 <a href="https://colab.research.google.com/drive/1JSG1GwFdAOnDdOd8TowxLLAUsIECTOu6?usp=sharing" target="_blank">Notebook</a></li>
-                                </ul>
-                            </div>
-
-                            <div class="project-card">
-                                <h4>Earthquake ML: Physics-Driven P for S-Wave Forecasting</h4>
-                                <p>Implementation and research report on Machine Learning models for seismic wave forecasting.</p>
-                                <ul class="sub-links">
-                                    <li>📄 <a href="Lorenzo_Lausi_EQML.pdf" target="_blank">Report</a></li>
-                                    <li>📓 <a href="https://colab.research.google.com/drive/1D7RwJjpFA-PRsKq1qWkDQF-ZaG2sthuw?usp=sharing" target="_blank">Notebook</a></li>
-                                </ul>
-                            </div>
-
-                            <div class="project-card">
-                                <h4>Network Dynamics through Mean Field Equations</h4>
-                                <p>Academic project focusing on mathematical methods and their computational applications.</p>
-                                <ul class="sub-links">
-                                    <li>📂 <a href="https://github.com/LorenzoLausi/LorenzoLausi.github.io/blob/main/progetto_metodi.ipynb" target="_blank">Project</a></li>
-                                </ul>
-                            </div>
-
-                            <div class="project-card">
-                                <h4>MLP Unchained</h4>
-                                <p>Theoretical and empirical research exploring the predictive power of MLPs in Transformer architectures using the Kronecker operator.</p>
-                                <ul class="sub-links">
-                                    <li>📄 <a href="MLP_Unchained.pdf" target="_blank">Paper</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </details>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Script per gestire la navigazione tra le sezioni -->
-    <script>
-        function showSection(sectionId, clickedElement) {
-            // 1. Nascondi tutte le sezioni
-            const sections = document.querySelectorAll('.content-section');
-            sections.forEach(section => {
-                section.classList.remove('active-section');
-            });
-
-            // 2. Rimuovi la classe 'active' da tutti i link del menu
-            const links = document.querySelectorAll('.nav-menu a');
-            links.forEach(link => {
-                link.classList.remove('active');
-            });
-
-            // 3. Mostra la sezione cliccata
-            document.getElementById(sectionId).classList.add('active-section');
-
-            // 4. Evidenzia il link cliccato nel menu
-            clickedElement.classList.add('active');
-            
-            // Su mobile, fai scroll verso l'alto quando si cambia sezione
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    </script>
+<script>
+function showSection(id, el){
+  document.querySelectorAll('.content-section').forEach(s=>s.classList.remove('active-section'));
+  document.querySelectorAll('.nav-menu a').forEach(l=>l.classList.remove('active'));
+  document.getElementById(id).classList.add('active-section');
+  el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav-menu a').forEach(a=>a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.click();}}));
+</script>
 </body>
 </html>
